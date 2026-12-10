@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215933-92B6-CornethSubsetSumCorrectionRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the number of subsets of $\\{1,\\ldots,n\\}$ whose elements sum to a multiple of $6$. Prove that\n\n$$a(3k+1)=2a(3k)-2^{k-1}\\qquad\\text{for every integer }k\\ge 1.$$",
+          "title": "Corneth’s correction recurrence for OEIS A068012",
+          "value": "The recurrence gives the exact difference between the count of divisible subset sums after adjoining the next element and twice the previous count at each positive multiple of three."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 $\\{1,\\ldots,n\\}$ 中元素之和为 $6$ 的倍数的子集个数。证明对每个整数 $k\\ge 1$，都有\n\n$$a(3k+1)=2a(3k)-2^{k-1}.$$",
+          "title": "Corneth 关于 OEIS A068012 的修正递推",
+          "value": "该递推精确给出在每个正的三的倍数指标处加入下一个元素后，子集和能被六整除的计数与原计数两倍之间的差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David A. Corneth"
+        ],
+        "locator": "OEIS A068012, FORMULA, second recurrence in the contribution dated September 13, 2025",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen contributed the sequence in 2002. David A. Corneth proposed the recurrence in 2025. The November 29, 2026 OEIS note credits Gaurang Kumar with a proof using a roots-of-unity filter.",
+        "revision": "c48d91b4cacc06a8fa38407ef8ef64d799f6ab01",
+        "sha256": "b9fba39a3e8beac014ab56aa0e93a5d9616f2cd990eff37ff633761cac6339bf"
+      },
+      "state": "preparing",
+      "target_digest": "27ed093fb6f7b1ff37e6977e6afa2e42e39efd763cac68858c6547e81504a00e"
+    }
+  }
 }

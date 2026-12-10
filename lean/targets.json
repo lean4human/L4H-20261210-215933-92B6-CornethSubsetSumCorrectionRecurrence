@@ -24,6 +24,30 @@
           "value": "该递推精确给出在每个正的三的倍数指标处加入下一个元素后，子集和能被六整除的计数与原计数两倍之间的差。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the interval is empty and the empty subset contributes one. The recurrence begins at parameter one, giving indices three and four and a correction of one.",
+        "correspondence": {
+          "conclusion": "At the index three times the parameter plus one, the count equals twice the count at the preceding index, minus a correction equal to two raised to an exponent one less than the parameter.",
+          "correspondence": "The finite interval, powerset, filtered cardinality and equality reproduce the source. The fixed formal solution gives the additive form, which yields the required subtraction identity in the natural numbers.",
+          "definitions": "The sequence counts subsets of the finite interval from one to the index whose element sum has residue zero modulo six. The powerset and its zero-residue filter specify that count exactly.",
+          "hypotheses": "The recurrence parameter is an integer at least one, represented by a natural number with the same lower bound. The counting index ranges over all nonnegative integers.",
+          "reviewer": "site-review-w5X8zTOIotULI6YLStBdqWW-50Zg880eIfYxUUro7JA",
+          "scope": "The target covers the full second recurrence for positive parameters. Corneth separately states the first recurrence at indices greater than two congruent to zero or two modulo three. His subsequent conditional closed form follows from the recurrences and initial values.",
+          "source_statement": "The second recurrence in David A. Corneth’s September 13, 2025 contribution to the FORMULA section of OEIS A068012 is the source statement. The frozen manuscript reproduces its equality and positive parameter range."
+        },
+        "dependencies": "The target uses Mathlib’s finite intervals, powersets, finite sums, residue ring and natural arithmetic. The fixed proof imports the full additive equality recorded by Trureturing as Blueprint Theorem 1.2.",
+        "domains": "Natural numbers encode both nonnegative sequence indices and counts. The finite subset sums are reduced in the ring of integers modulo six before testing for zero.",
+        "evidence": {
+          "audit_sha256": "ec95f91e4529de376ed985416f45c7d3449e6efca36619c409aa816aeafebc88",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7e8a17df32ec9566ee09a6ac44ee06cf77a01a5d19f4237c59742e4e8e140c0"
+        },
+        "nonvacuity": "The filter admits the empty subset at every index and the parameter bound is satisfied at one. The bound admits arbitrarily large natural numbers, independently of the reported finite check.",
+        "preparer": "site-publication-3628dd361057bd0fb394b79c668048c16fdb0304",
+        "reviewer": "site-review-w5X8zTOIotULI6YLStBdqWW-50Zg880eIfYxUUro7JA",
+        "source_sha256": "fa214e139ba232980cb8042907c8f0f970bcf284e11dbe698298c0d312879225",
+        "target_digest": "27ed093fb6f7b1ff37e6977e6afa2e42e39efd763cac68858c6547e81504a00e"
+      },
       "source": {
         "authors": [
           "David A. Corneth"
@@ -34,7 +58,7 @@
         "revision": "3628dd361057bd0fb394b79c668048c16fdb0304",
         "sha256": "fa214e139ba232980cb8042907c8f0f970bcf284e11dbe698298c0d312879225"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27ed093fb6f7b1ff37e6977e6afa2e42e39efd763cac68858c6547e81504a00e"
     }
   }

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the number of subsets of $\\{1,\\ldots,n\\}$ whose elements sum to a multiple of $6$.",
+      "id": "subset-count",
+      "lean_fragment": "let a : ℕ → ℕ := fun n =>\n    ((Icc 1 n).powerset.filter fun (s : Finset ℕ) => (∑ x ∈ s, (x : ZMod 6)) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The counting function is defined for every integer $n\\ge 0$. The empty subset is included and has sum $0$.",
+      "id": "index-and-empty-subset",
+      "lean_fragment": "let a : ℕ → ℕ := fun n =>\n    ((Icc 1 n).powerset.filter fun (s : Finset ℕ) => (∑ x ∈ s, (x : ZMod 6)) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(3k+1)=2a(3k)-2^{k-1}\\qquad\\text{for every integer }k\\ge 1.$$",
+      "id": "correction-recurrence",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → a (3 * k + 1) = 2 * a (3 * k) - 2 ^ (k - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3628dd361057bd0fb394b79c668048c16fdb0304",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines the subset count for every nonnegative index and includes the empty subset. It states the recurrence for every positive integer parameter. The correction is two raised to an exponent one less than the parameter.",
+      "credit": "Antti Karttunen contributed the sequence in 2002. David A. Corneth proposed the second recurrence on September 13, 2025. Gaurang Kumar announced a proof in his November 29, 2026 OEIS update. Trureturing’s Blueprint Theorem 1.2 records the complete formal proof in additive form. AlyciaBHZ authored the Git commit for that formalization.",
+      "motivation": "When the set has a positive multiple of three elements, adjoining the next integer leaves the number of subsets with sum divisible by six short of twice its previous value. Corneth’s recurrence gives the exact shortfall for every such set size.",
+      "statement": "Let $a(n)$ be the number of subsets of $\\{1,\\ldots,n\\}$ whose elements sum to a multiple of $6$. Prove that\n\n$$a(3k+1)=2a(3k)-2^{k-1}\\qquad\\text{for every integer }k\\ge 1.$$",
+      "title": "Corneth’s correction recurrence for OEIS A068012"
+    },
+    "zh": {
+      "contribution": "形式化为每个非负整数指标定义子集计数，并计入空集。递推覆盖每个正整数参数，修正项以二为底，指数比参数小一。",
+      "credit": "Antti Karttunen 于 2002 年提交此序列。David A. Corneth 于 2025 年 9 月 13 日提出第二条递推。Gaurang Kumar 于 2026 年 11 月 29 日在 OEIS 公告了证明。Trureturing 蓝图定理 1.2 记载了加法等式的完整形式化证明，AlyciaBHZ 是该形式化提交的 Git 作者。",
+      "motivation": "当集合的大小是三的正倍数时，加入下一个整数后，元素和能被六整除的子集个数比原计数的两倍少。这条递推对每个这样的集合大小都精确给出差额。",
+      "statement": "设 $a(n)$ 为 $\\{1,\\ldots,n\\}$ 中元素之和为 $6$ 的倍数的子集个数。证明对每个整数 $k\\ge 1$，都有\n\n$$a(3k+1)=2a(3k)-2^{k-1}.$$",
+      "title": "Corneth 关于 OEIS A068012 的修正递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215933-92B6-CornethSubsetSumCorrectionRecurrence",
+  "review_scope": {
+    "boundary_cases": "At index zero the interval is empty and the empty subset contributes one. The recurrence begins at parameter one, giving indices three and four and a correction of one.",
+    "correspondence": {
+      "conclusion": "At the index three times the parameter plus one, the count equals twice the count at the preceding index, minus a correction equal to two raised to an exponent one less than the parameter.",
+      "correspondence": "The finite interval, powerset, filtered cardinality and equality reproduce the source. The fixed formal solution gives the additive form, which yields the required subtraction identity in the natural numbers.",
+      "definitions": "The sequence counts subsets of the finite interval from one to the index whose element sum has residue zero modulo six. The powerset and its zero-residue filter specify that count exactly.",
+      "hypotheses": "The recurrence parameter is an integer at least one, represented by a natural number with the same lower bound. The counting index ranges over all nonnegative integers.",
+      "reviewer": "site-review-w5X8zTOIotULI6YLStBdqWW-50Zg880eIfYxUUro7JA",
+      "scope": "The target covers the full second recurrence for positive parameters. Corneth separately states the first recurrence at indices greater than two congruent to zero or two modulo three. His subsequent conditional closed form follows from the recurrences and initial values.",
+      "source_statement": "The second recurrence in David A. Corneth’s September 13, 2025 contribution to the FORMULA section of OEIS A068012 is the source statement. The frozen manuscript reproduces its equality and positive parameter range."
+    },
+    "dependencies": "The target uses Mathlib’s finite intervals, powersets, finite sums, residue ring and natural arithmetic. The fixed proof imports the full additive equality recorded by Trureturing as Blueprint Theorem 1.2.",
+    "domains": "Natural numbers encode both nonnegative sequence indices and counts. The finite subset sums are reduced in the ring of integers modulo six before testing for zero.",
+    "nonvacuity": "The filter admits the empty subset at every index and the parameter bound is satisfied at one. The bound admits arbitrarily large natural numbers, independently of the reported finite check.",
+    "preparer": "site-publication-3628dd361057bd0fb394b79c668048c16fdb0304",
+    "reviewer": "site-review-w5X8zTOIotULI6YLStBdqWW-50Zg880eIfYxUUro7JA",
+    "source_sha256": "fa214e139ba232980cb8042907c8f0f970bcf284e11dbe698298c0d312879225",
+    "target_digest": "27ed093fb6f7b1ff37e6977e6afa2e42e39efd763cac68858c6547e81504a00e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David A. Corneth"
+    ],
+    "locator": "OEIS A068012, FORMULA, second recurrence in the contribution dated September 13, 2025",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen contributed OEIS A068012 in 2002. David A. Corneth proposed the second recurrence on September 13, 2025. On November 29, 2026, Gaurang Kumar announced a proof using a sixth-roots-of-unity filter in OEIS A068012, which links to his Zenodo paper (DOI 10.5281/zenodo.24650646). The Trureturing project supplied a complete formal proof of the additive form in Theorem 1.2. AlyciaBHZ is the Git author of the formalization commit.\n\nAntti Karttunen 于 2002 年提交了 OEIS A068012 序列。David A. Corneth 于 2025 年 9 月 13 日提出其中的第二条递推。Gaurang Kumar 于 2026 年 11 月 29 日在 OEIS A068012 公告了利用六次单位根筛法所得的证明，条目链接至他的 Zenodo 论文（DOI 10.5281/zenodo.24650646）。Trureturing 项目的定理 1.2 给出了加法形式的完整形式化证明。AlyciaBHZ 是该形式化提交的 Git 作者。",
+    "revision": "3628dd361057bd0fb394b79c668048c16fdb0304",
+    "sha256": "fa214e139ba232980cb8042907c8f0f970bcf284e11dbe698298c0d312879225"
+  },
+  "source_digest": "fa214e139ba232980cb8042907c8f0f970bcf284e11dbe698298c0d312879225",
+  "sources": {
+    "README.md": {
+      "sha256": "fa214e139ba232980cb8042907c8f0f970bcf284e11dbe698298c0d312879225"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℕ := fun n =>\n    ((Icc 1 n).powerset.filter fun (s : Finset ℕ) => (∑ x ∈ s, (x : ZMod 6)) = 0).card\n  ∀ k : ℕ, 1 ≤ k → a (3 * k + 1) = 2 * a (3 * k) - 2 ^ (k - 1)\n",
+    "state": "preparing",
+    "target_digest": "27ed093fb6f7b1ff37e6977e6afa2e42e39efd763cac68858c6547e81504a00e"
+  },
+  "target_id": "proposition"
+}

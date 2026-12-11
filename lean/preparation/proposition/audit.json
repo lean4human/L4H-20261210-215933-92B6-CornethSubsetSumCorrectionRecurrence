@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the index is zero the interval is empty. Its single subset has sum zero and qualifies.",
+      "clause": "subset-count",
+      "conclusion": "The cardinality of the filtered powerset equals the number of subsets whose integer element sum is divisible by six.",
+      "definitions": "The powerset of the interval from one to the index is filtered by a zero sum in the residue ring modulo six and its members are counted.",
+      "dependencies": "Casting the elements before summing reduces the integer element sum modulo six. The test for zero in that ring expresses divisibility by six.",
+      "hypotheses": "The sequence definition assumes a nonnegative integer index. It imposes no restrictions on subset size or the size of its element sum.",
+      "nonvacuity": "At every index the empty subset passes the zero-residue filter, so the count is always positive.",
+      "quantifiers": "For each nonnegative index the powerset ranges over every subset of the finite interval, with each subset represented once.",
+      "scope_and_credit": "The sequence definition is in OEIS A068012, contributed by Antti Karttunen. Corneth uses this same count in both of his recurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the interval from one to zero is empty, and its powerset consists of the empty set alone.",
+      "clause": "index-and-empty-subset",
+      "conclusion": "Every count includes one contribution from the empty subset, and index zero has exactly that one contribution.",
+      "definitions": "The empty finite set is in the powerset at each index. The sum over the empty set is the additive identity of the residue ring.",
+      "dependencies": "Mathlib’s inclusive finite interval, powerset and finite sum encode the empty-set convention directly in the target.",
+      "hypotheses": "No positivity requirement is imposed on the sequence index. The separate lower bound of one applies to the recurrence parameter.",
+      "nonvacuity": "Index zero belongs to the counting domain and the empty subset always qualifies, even when the interval has no elements.",
+      "quantifiers": "The counting function is total on the natural numbers, which represent exactly the nonnegative integer indices in the manuscript.",
+      "scope_and_credit": "The OEIS offset starts at zero and its first entry is one. This is part of the sequence convention for Corneth’s recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one the exponent is zero. The counts at indices three and four in the fixed OEIS data are two and three, so twice two less one equals three.",
+      "clause": "correction-recurrence",
+      "conclusion": "The count at three times the parameter plus one equals twice the count at three times the parameter less the correction. The additive upstream equality bounds the correction by the doubled count, justifying the natural subtraction.",
+      "definitions": "Both sequence terms use the same zero-residue subset count. The correction is two raised to the exponent one less than the parameter.",
+      "dependencies": "The proposition uses the preceding sequence definition and natural arithmetic. The proposed solution imports the fixed additive correction theorem and uses natural arithmetic to move the correction to the right.",
+      "hypotheses": "The parameter is at least one, so its predecessor exponent is nonnegative. The sequence index in the conclusion is three times the parameter plus one.",
+      "nonvacuity": "Parameter one satisfies the sole bound, and every larger integer does too. The finite data through index two thousand places no limit on the target.",
+      "quantifiers": "Corneth’s formula and the target both cover every positive integer parameter, with no upper bound on the parameter or sequence index.",
+      "scope_and_credit": "David A. Corneth stated the second recurrence on September 13, 2025. The first recurrence is a separate OEIS question on disjoint indices. The fixed Trureturing additive theorem answers the full second recurrence by natural-number arithmetic.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7e8a17df32ec9566ee09a6ac44ee06cf77a01a5d19f4237c59742e4e8e140c0",
+  "repository": "lean4human/L4H-20261210-215933-92B6-CornethSubsetSumCorrectionRecurrence",
+  "reviewer_operation": "site-review-w5X8zTOIotULI6YLStBdqWW-50Zg880eIfYxUUro7JA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS heading defines the subset count and its offset gives index zero. Corneth’s second recurrence covers every positive parameter at the index three times the parameter plus one. The current English and Chinese statements and the Lean target preserve the same count, lower bound, indices, sign and exponent. The first recurrence is an independent question over the two other residue classes for indices greater than two. Corneth’s finite test through index two thousand supplies evidence, and his conditional closed form follows from the recurrences and initial values.",
+  "source_digest": "fa214e139ba232980cb8042907c8f0f970bcf284e11dbe698298c0d312879225",
+  "target_id": "proposition"
+}
